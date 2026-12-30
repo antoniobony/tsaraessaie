@@ -23,7 +23,7 @@ export const siteConfig = {
     ratio: 453.1 / 98,
   },
   contact: {
-    email: null as string | null, // ex. "contact@votre-domaine.mg"
+    email: "equipe.tsarahonena@gmail.com", 
     phone: null as string | null, // ex. "+261 00 00 000 00"
     address: null as string | null, // ex. "Antananarivo, Madagascar"
   },
