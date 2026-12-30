@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/* Palette issue du logo Tsarahonenana */
+@theme {
+  --color-petrol-950: #031a24;
+  --color-petrol-900: #062b3a;
+  --color-petrol-800: #083d53;
+  --color-petrol-700: #0b4f6c;
+  --color-petrol-600: #0f6383;
+  --color-sea-600: #137a8a;
+  --color-turquoise-500: #1aae9f;
+  --color-turquoise-400: #2ccbb9;
+  --color-turquoise-200: #86d9cf;
+  --color-turquoise-50: #e8f6f4;
+  --color-apricot-400: #f4a259;
+  --color-apricot-300: #f6ad68;
+  --color-apricot-100: #fdeedd;
+  --color-cream: #f7f9f9;
+  --color-mist: #e3ebeb;
+  --color-ink: #0c1f27;
+  --color-muted: #4a6470;
+
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-brand: "Nunito Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-blink: blink 1s steps(2, start) infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-apricot-300);
+    color: var(--color-petrol-900);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-apricot-400);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* = hauteur de la barre de navigation : la section commence pile sous la barre, même couleur */
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+
+  section[tabindex="-1"]:focus {
+    outline: none;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .text-gradient {
+    background: linear-gradient(100deg, var(--color-petrol-700) 0%, var(--color-sea-600) 45%, var(--color-turquoise-500) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .mask-fade-x {
+    mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* ---------- Écran de chargement ---------- */
+#ts-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--color-petrol-950);
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+  /* Filet de sécurité si le JavaScript ne s'exécute jamais. */
+  animation: ts-intro-failsafe 0.5s ease 10s forwards;
+}
+#ts-intro.ts-intro-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Logo : les trois personnages arrivent chacun de leur direction, puis le cœur apparaît et bat */
+.ts-static-logo .ts-fig,
+.ts-static-logo .ts-core {
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+}
+.ts-static-logo .ts-fig {
+  animation: ts-fig-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.ts-static-logo .ts-fig-1 { --tx: 0px; --ty: -38px; animation-delay: 0.05s; }
+.ts-static-logo .ts-fig-2 { --tx: 34px; --ty: 22px; animation-delay: 0.2s; }
+.ts-static-logo .ts-fig-3 { --tx: -34px; --ty: 22px; animation-delay: 0.35s; }
+.ts-static-logo .ts-core {
+  animation:
+    ts-core-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.8s both,
+    ts-core-beat 1.8s ease-in-out 1.5s infinite;
+}
+
+/* Barre : avance jusqu'à 85 % pendant le chargement, puis se remplit quand la page est prête */
+.ts-bar {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-turquoise-500), var(--color-apricot-400));
+  animation: ts-bar-load 3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ts-bar.ts-bar-full {
+  animation: none;
+  transform: scaleX(1);
+  transition: transform 0.3s ease;
+}
+
+@keyframes ts-fig-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(0.6) rotate(-25deg);
+  }
+}
+@keyframes ts-core-in {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+@keyframes ts-core-beat {
+  50% {
+    transform: scale(1.25);
+  }
+}
+@keyframes ts-bar-load {
+  from {
+    transform: scaleX(0.04);
+  }
+  to {
+    transform: scaleX(0.85);
+  }
+}
+@keyframes ts-intro-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-static-logo .ts-fig,
+  .ts-static-logo .ts-core {
+    animation: none;
+  }
+  #ts-intro {
+    transition: none;
+  }
+  .ts-bar {
+    animation: none;
+    transform: scaleX(0.6);
+  }
+}
