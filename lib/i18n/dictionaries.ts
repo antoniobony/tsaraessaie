@@ -15,9 +15,7 @@ export type BudgetRange = "lt5" | "5-15" | "15-40" | "gt40" | "unknown";
 
 const fr = {
   meta: {
-    title: "Tsarahonenana — Agence de développement informatique",
-    description:
-      "Tsarahonenana est une agence de développement informatique qui conçoit des solutions numériques modernes, utiles et évolutives, en collaboration avec ses clients.",
+    title: "Tsarahonenana",
     shortDescription:
       "Agence de développement informatique. Nous construisons avec vous des solutions numériques utiles, humaines et accessibles.",
     tagline: "Développons ensemble.",
@@ -266,9 +264,7 @@ export type Dictionary = typeof fr;
 
 const en: Dictionary = {
   meta: {
-    title: "Tsarahonenana — Software development agency",
-    description:
-      "Tsarahonenana is a software development agency that designs modern, useful and scalable digital solutions, in close collaboration with its clients.",
+    title: "Tsarahonenana",
     shortDescription:
       "Software development agency. We build useful, human and accessible digital solutions together with you.",
     tagline: "Let's build together.",

@@ -17,7 +17,6 @@ export default async function HomePage() {
     name: siteConfig.name,
     url: siteConfig.url,
     logo: `${siteConfig.url}${siteConfig.logo.light}`,
-    description: t.meta.description,
     inLanguage: locale,
     slogan: t.meta.tagline,
     ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),

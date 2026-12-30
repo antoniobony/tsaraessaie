@@ -17,7 +17,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(siteConfig.url),
     title: { default: t.meta.title, template: "%s · Tsarahonenana" },
-    description: t.meta.description,
     applicationName: siteConfig.name,
     keywords:
       locale === "en"
@@ -30,10 +29,9 @@ export async function generateMetadata(): Promise<Metadata> {
       alternateLocale: locale === "en" ? ["fr_FR"] : ["en_US"],
       url: "/",
       siteName: siteConfig.name,
-      title: t.meta.title,
-      description: t.meta.description,
+      title: t.meta.title
     },
-    twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description },
+    twitter: { card: "summary_large_image", title: t.meta.title},
     robots: { index: true, follow: true },
   };
 }
