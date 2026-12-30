@@ -169,4 +169,5 @@ garantit que chaque clic, même répété, ramène à la bonne section.
 Compatible avec toute plateforme Node.js (Vercel, Netlify, VPS avec `npm run build && npm run start`).
 Pensez à définir les variables d'environnement sur l'hébergeur.
 #   t s a r a e s s a i e  
+ #   t s a r a e s s a i e  
  
